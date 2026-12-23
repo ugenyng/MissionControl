@@ -176,6 +176,10 @@ The tests use temporary folders and never touch your data. The app has no runtim
 
 If you change a file in `src`, raise the version in `package.json` and `src/sw.js`, so that phones load the new one.
 
+## History
+
+Mission Control has been in development since August 2026. The public repository starts from a clean copy made in December 2026, so earlier commits are not here.
+
 ## License
 
 [MIT](LICENSE) © 2026 [Yevhenii Zubov](https://lucianforseti.vercel.app)
