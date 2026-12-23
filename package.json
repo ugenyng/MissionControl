@@ -1,0 +1,74 @@
+{
+  "name": "mission-control",
+  "productName": "Mission Control",
+  "version": "6.0.0",
+  "description": "A local-first command center for tasks, finances and content on macOS, with an iPhone web app",
+  "main": "main.js",
+  "author": "Yevhenii Zubov",
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://lucianforseti.vercel.app/work/mission-control",
+  "scripts": {
+    "start": "electron .",
+    "lint": "eslint .",
+    "test": "node --test tests/*.test.js",
+    "test:app": "node --test tests/app/*.test.js",
+    "icons": "electron scripts/make-icons.js",
+    "screenshots": "node scripts/make-screenshots.js",
+    "dist": "electron-builder --mac --arm64 --publish never"
+  },
+  "build": {
+    "appId": "dev.ugenyng.missioncontrol",
+    "productName": "Mission Control",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**/*",
+      "src/**/*",
+      "LICENSE"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "darkModeSupport": true,
+      "identity": "-",
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "hardenedRuntime": false
+    },
+    "dmg": {
+      "title": "Mission Control"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "eslint": "^10.17.0",
+    "playwright-core": "^1.66.1"
+  },
+  "overrides": {
+    "minimatch": "^11.0.8",
+    "plist": "^5.0.1",
+    "semver": "^7.8.6",
+    "tar": "^8.1.12"
+  }
+}

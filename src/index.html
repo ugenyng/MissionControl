@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://gist.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#05070d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mission Control">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" href="./icon-512.png">
+  <title>Mission Control</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- SVG gradient defs for sparklines / rings -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="sparkGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#818cf8"/><stop offset="0.6" stop-color="#38bdf8"/><stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#818cf8"/><stop offset="0.55" stop-color="#38bdf8"/><stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+  </defs></svg>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <img class="brand-mark" src="./icon-192.png" alt="">
+        <span class="sidebar-title">Mission Control<small>COMMAND DECK</small></span>
+      </div>
+
+      <nav class="nav" id="nav" aria-label="Sections"></nav>
+
+      <div class="system-status" id="system-status">
+        <span class="status-dot"></span>
+        SYSTEM ONLINE
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="sidebar-foot-row">
+          <button class="nav-item" data-act="palette" title="Command palette (⌘K)">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9V6a3 3 0 1 0-3 3zm0 0v6m0-6h6m-6 6H6a3 3 0 1 0 3 3zm6-6V6a3 3 0 1 1 3 3zm0 0v6m0 0h3a3 3 0 1 1-3 3z"/></svg>
+            <span class="nav-label">Palette</span>
+            <span class="kbd">⌘K</span>
+          </button>
+          <button class="nav-item" data-act="themes" title="Themes">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+            <span class="nav-label">Themes</span>
+          </button>
+        </div>
+        <div class="sidebar-foot-row cols-3">
+          <button class="nav-item" data-act="sync" title="Sync between devices">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="M13.5 4.5L17 8l-3.5 3.5"/><path d="M20 16H7"/><path d="M10.5 12.5L7 16l3.5 3.5"/></svg>
+            <span class="nav-label">Sync</span>
+          </button>
+          <button class="nav-item" data-act="export" title="Export backup (⌘S)">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 19h16"/></svg>
+            <span class="nav-label">Export</span>
+          </button>
+          <button class="nav-item" data-act="import" title="Import backup (⌘O)">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4 19h16"/></svg>
+            <span class="nav-label">Import</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="toolbar" id="toolbar"></header>
+      <div class="content">
+        <div class="content-inner">
+          <div id="view-dash" hidden></div>
+          <div id="view-hub" hidden></div>
+          <div id="view-capital" hidden></div>
+          <div id="view-content" hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command palette -->
+  <div class="palette-scrim" id="palette-scrim">
+    <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-input-row">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="palette-input" type="text" placeholder="Find a task, post, position or command" aria-label="Find a task, post, position or command" autocomplete="off" spellcheck="false">
+        <span class="kbd">esc</span>
+      </div>
+      <div class="palette-list" id="palette-list"></div>
+      <div class="palette-foot">
+        <span><span class="kbd">↑↓</span> move</span>
+        <span><span class="kbd">↵</span> open</span>
+        <span><span class="kbd">⌘K</span> close</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scrim" id="modal-container"></div>
+  <div class="toasts" id="toast-container" role="status" aria-live="polite"></div>
+
+  <script src="./icons.js"></script>
+  <script src="./dates.js"></script>
+  <script src="./state.js"></script>
+  <script src="./text.js"></script>
+  <script src="./core.js"></script>
+  <script src="./themes.js"></script>
+  <script src="./sync-engine.js"></script>
+  <script src="./sync.js"></script>
+  <script src="./views-overview.js"></script>
+  <script src="./views-tasks.js"></script>
+  <script src="./views-finances.js"></script>
+  <script src="./views-content.js"></script>
+  <script src="./app.js"></script>
+  <script src="./sw-register.js"></script>
+</body>
+</html>
